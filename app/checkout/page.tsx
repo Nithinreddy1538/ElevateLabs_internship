@@ -36,7 +36,7 @@ function PaymentForm({ clientSecret, formData }: any) {
     const { error } = await stripe.confirmPayment({
       elements,
       confirmParams: {
-        return_url: "https://your-vercel-url.vercel.app/success", // << CHANGE THIS
+        return_url: "https://https://vercel.com/new/import?framework=nextjs&hasTrialAvailable=1&id=1100363775&name=Elevate-Labs-Internship&owner=Nithinreddy1538&project-name=elevate-labs-internship&provider=github&remainingProjects=1&s=https%3A%2F%2Fgithub.com%2FNithinreddy1538%2FElevate-Labs-Internship&teamSlug=nithinreddy1538s-projects&totalProjects=1&deploymentIds=dpl_3Udf8VGdF4s3V9etKg38nz6HKXEW.vercel.app/success", // << CHANGE THIS
       },
     });
 
