@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2023-10-16",   // ✅ Correct Stripe API version
-});
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+// ❗ Removed apiVersion – Stripe SDK will use the correct version automatically
 
 export async function POST(request: NextRequest) {
   try {
@@ -16,19 +15,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // ✅ Create PaymentIntent
+    // Create PaymentIntent
     const paymentIntent = await stripe.paymentIntents.create({
       amount,
       currency: "usd",
+      automatic_payment_methods: { enabled: true },
     });
 
     return NextResponse.json({
       clientSecret: paymentIntent.client_secret,
     });
   } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
